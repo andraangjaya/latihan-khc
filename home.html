@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Khonghucu — Bab I sampai III</title>
+<style>
+
+:root{--green:#245b45;--green2:#33765a;--pale:#edf5ef;--gold:#c69b43;--ink:#17231d;--muted:#65736a;--line:#e1e9e3;--red:#b93838;--redbg:#fff0ef;--good:#207548;--goodbg:#eaf7ef;--paper:#fff;--bg:#f5f7f4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+main{max-width:1180px;margin:28px auto 54px;padding:0 20px}.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);box-shadow:0 8px 28px rgba(23,35,29,.045)}
+.hidden{display:none!important}
+button{font:inherit;cursor:pointer}.primary{background:var(--green);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700}.primary:hover{background:var(--green2)}.secondary{background:#fff;color:var(--green);border:1px solid #b9cfc1;border-radius:10px;padding:11px 16px;font-weight:650}
+.quiz-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}.quiz-card{min-width:0}.toprow{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px;color:var(--muted);font-size:13px}.tag{background:var(--pale);color:var(--green);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700}.progress{height:8px;background:#e8eee9;border-radius:999px;overflow:hidden;margin:0 0 25px}.bar{height:100%;width:0;background:var(--gold);transition:width .25s}.qnum{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.04em}.question{font-size:clamp(19px,2.5vw,23px);font-weight:750;line-height:1.4;margin:8px 0 20px}.options{display:grid;gap:10px}.option{display:flex;align-items:flex-start;text-align:left;width:100%;gap:12px;padding:13px 14px;border:1px solid var(--line);background:#fff;border-radius:12px;color:var(--ink);transition:.15s}.option:hover:not(:disabled){border-color:#9cb8a5;background:#fbfdfb}.letter{flex:0 0 27px;height:27px;border-radius:8px;background:#f0f3f0;display:grid;place-items:center;font-size:12px;font-weight:800;color:#506057}.option.correct{background:var(--goodbg);border-color:#8dc6a2}.option.wrong{background:var(--redbg);border-color:#e5a0a0}.option.correct .letter{background:var(--good);color:white}.option.wrong .letter{background:var(--red);color:white}.option:disabled{cursor:default}.feedback{margin-top:16px;border-radius:12px;padding:14px 15px;display:none}.feedback.show{display:block}.feedback.good{background:var(--goodbg);color:#164b2d}.feedback.bad{background:var(--redbg);color:#792727}.feedback strong{display:block;margin-bottom:4px}.feedback p{margin:3px 0 0}.source{font-size:12px;opacity:.8;margin-top:7px!important}.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}.hint{font-size:12px;color:var(--muted);text-align:center}
+.question-nav{position:sticky;top:18px}.question-nav h3{margin:0;font-size:17px}.nav-subtitle{font-size:12px;color:var(--muted);margin:3px 0 13px}.number-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.number-btn{aspect-ratio:1;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-weight:700;font-size:13px;padding:0;transition:.15s}.number-btn:hover{border-color:var(--green);background:#f5faf6}.number-btn.current{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 0 0 2px #d8e9de}.number-btn.answered-correct{background:var(--goodbg);border-color:#a7d2b4;color:var(--good)}.number-btn.answered-wrong{background:var(--redbg);border-color:#e8b6b2;color:var(--red)}.number-btn.current.answered-correct,.number-btn.current.answered-wrong{background:var(--green);border-color:var(--green);color:#fff}.nav-legend{display:grid;gap:7px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.legend-item{display:flex;align-items:center;gap:7px}.legend-dot{width:10px;height:10px;border-radius:3px;border:1px solid var(--line);background:#fff}.legend-dot.current{background:var(--green);border-color:var(--green)}.legend-dot.done{background:var(--goodbg);border-color:#a7d2b4}.legend-dot.wrong{background:var(--redbg);border-color:#e8b6b2}.nav-count{font-size:12px;font-weight:650;color:var(--green);margin-top:12px}
+.result{text-align:center;max-width:900px;margin:0 auto}.scorecircle{width:142px;height:142px;border-radius:50%;margin:20px auto;background:var(--pale);border:9px solid #d9eadf;display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--green)}.scorecircle b{font-size:36px;line-height:1}.scorecircle span{font-size:12px;color:var(--muted);margin-top:5px}.result p{color:var(--muted)}.breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0}.breakdown div{padding:12px;border:1px solid var(--line);border-radius:12px}.breakdown b{display:block;font-size:20px;color:var(--green)}.breakdown span{font-size:11px;color:var(--muted)}.review{text-align:left;margin-top:22px}.review h3{margin-bottom:10px}.reviewitem{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0}.reviewitem .rstatus{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}.reviewitem p{margin:5px 0;color:var(--ink);font-weight:650}.reviewitem small{color:var(--muted)}.reviewitem.bad{border-color:#efc4c1;background:#fffafa}.reviewitem.good{background:#fbfefb}.footer{text-align:center;color:var(--muted);font-size:12px;margin:18px auto 0;max-width:900px}
+@media(max-width:850px){main{max-width:760px}.quiz-layout{grid-template-columns:1fr}.question-nav{position:static;grid-row:1}.number-grid{grid-template-columns:repeat(10,minmax(0,1fr))}.question-nav .nav-legend{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:540px){main{margin-top:14px;padding:0 12px}.card{padding:17px}.toprow{align-items:flex-start}.breakdown{grid-template-columns:1fr 1fr 1fr}.actions{display:grid;grid-template-columns:1fr 1fr}.actions .hint{grid-column:1/-1;grid-row:1}.actions button{width:100%}.number-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.question-nav .nav-legend{grid-template-columns:1fr 1fr}.stats{gap:7px}.stat{min-width:0;flex:1}}
+
+</style>
+</head>
+<body>
+<main>
+<div id="quizLayout" class="quiz-layout">
+<section id="quiz" class="card quiz-card" aria-live="polite">
+<div class="toprow"><span id="counter">Soal 1 dari 50</span><span id="chapter" class="tag">Bab I</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="qnum" id="qnum">PERTANYAAN 01</div><div class="question" id="question"></div>
+<div class="options" id="options"></div>
+<div class="feedback" id="feedback"></div>
+<div class="actions"><button class="secondary" id="prev">← Sebelumnya</button><span class="hint" id="scorehint">Terjawab: 0 dari 50</span><button class="primary" id="next">Berikutnya →</button></div>
+</section>
+<aside class="card question-nav" aria-label="Navigasi nomor soal">
+<h3>Daftar soal</h3><p class="nav-subtitle">Pilih nomor untuk pindah soal</p>
+<div id="numberGrid" class="number-grid"></div>
+<div class="nav-count" id="navCount">0 dari 50 soal terjawab</div>
+<div class="nav-legend">
+<div class="legend-item"><span class="legend-dot current"></span>Soal yang dibuka</div>
+<div class="legend-item"><span class="legend-dot done"></span>Sudah dijawab benar</div>
+<div class="legend-item"><span class="legend-dot wrong"></span>Sudah dijawab salah</div>
+</div>
+</aside>
+</div>
+<section id="result" class="card result hidden">
+<h2>Hasil latihan</h2><p id="resultline"></p>
+<div class="scorecircle"><b id="scorebig">0</b><span>dari 50 benar</span></div>
+<div class="breakdown"><div><b id="rightnum">0</b><span>Jawaban benar</span></div><div><b id="wrongnum">0</b><span>Jawaban salah</span></div><div><b id="percent">0%</b><span>Nilai</span></div></div>
+<button class="primary" id="restart">Ulangi Kuis</button>
+<div id="review" class="review"></div>
+</section>
+<div class="footer">Sumber materi: Desdiandi Hartopoh &amp; Epih, <em>Pendidikan Agama Khonghucu dan Budi Pekerti untuk SMA/SMK Kelas XII</em> (2022), Bab I–III.</div>
+</main>
+<script>
+const questions = [
+  {"chapter": "Bab I · Menjadi Seorang Jūnzĭ", "q": "Apa arti ungkapan <em>xián yǒu yì dé</em> yang dipelopori oleh Nabi Yī Yǐn?", "o": ["Bersama miliki Kebajikan Yang Esa", "Hormati para nabi dan leluhur", "Kembalilah kepada Yang Gaib", "Tegakkan kasih kepada keluarga"], "a": 0, "e": "Buku menerjemahkan xián yǒu yì dé sebagai “Bersama miliki Kebajikan Yang Esa”.", "p": "Bab I, hlm. 5"},
+  {"chapter": "Bab I · Menjadi Seorang Jūnzĭ", "q": "Dalam Evaluasi Bab I, Nabi Yī Yǐn juga dikenal dengan sebutan ....", "o": ["Nabi Kesucian", "Nabi Kewajiban", "Nabi Segala Zaman", "Nabi Keharmonisan"], "a": 1, "e": "Evaluasi Bab I menyebut Yī Yǐn sebagai Nabi Kewajiban. Dalam uraian kisahnya, beliau juga bergelar Yuán Shèng (Nabi Besar Sempurna).", "p": "Bab I, hlm. 5 dan 8; Evaluasi Bab I, hlm. 27"},
+  {"chapter": "Bab I · Menjadi Seorang Jūnzĭ", "q": "Nabi Yī Yǐn merupakan penasihat agung dari raja pendiri Dinasti Shāng, yaitu ....", "o": ["Tài Jiǎ", "Xià Jié", "Chéng Tāng", "Yú Shùn"], "a": 2, "e": "Yī Yǐn menjadi penasihat agung Baginda Chéng Tāng, pendiri Dinasti Shāng.", "p": "Bab I, hlm. 5"},
+  {"chapter": "Bab I · Menjadi Seorang Jūnzĭ", "q": "Siapakah raja terakhir Dinasti Xià yang dihukum oleh Chéng Tāng karena gelap Kebajikannya?", "o": ["Qín Shǐ Huáng", "Tài Jiǎ", "Yáo", "Xià Jié"], "a": 3, "e": "Raja terakhir Dinasti Xià yang disebutkan dalam kisah ini adalah Xià Jié.", "p": "Bab I, hlm. 5"},
+  {"chapter": "Bab I · Menjadi Seorang Jūnzĭ", "q": "Setelah Chéng Tāng wafat, siapakah putra mahkota yang dihadapkan kepada para leluhur untuk naik takhta?", "o": ["Tài Jiǎ", "Yī Yǐn", "Mèngzĭ", "Zĭ Sī"], "a": 0, "e": "Nabi Yī Yǐn menghadapkan Putra Mahkota Tài Jiǎ kepada para leluhur untuk naik takhta.", "p": "Bab I, hlm. 6"},
+  {"chapter": "Bab I · Menjadi Seorang Jūnzĭ", "q": "Kegiatan apa yang membuat Nabi Yī Yǐn prihatin terhadap Raja Muda Tài Jiǎ?", "o": ["Belajar dan membaca kitab", "Berpesta dan berburu", "Membangun sekolah", "Mengunjungi rakyat"], "a": 1, "e": "Tài Jiǎ tidak mematuhi nasihat Yī Yǐn dan justru sibuk berpesta serta berburu.", "p": "Bab I, hlm. 7"},
+  {"chapter": "Bab I · Menjadi Seorang Jūnzĭ", "q": "Berapa lama Nabi Yī Yǐn mendidik Tài Jiǎ sebelum mengembalikan pemerintahan kepadanya?", "o": ["Satu tahun", "Dua tahun", "Tiga tahun", "Lima tahun"], "a": 2, "e": "Buku menyatakan bahwa Yī Yǐn mendidik Tài Jiǎ selama tiga tahun.", "p": "Bab I, hlm. 7"},
+  {"chapter": "Bab I · Menjadi Seorang Jūnzĭ", "q": "Dalam nasihat Yī Xùn Sānfēng, kebiasaan yang perlu dijauhi terdiri atas ....", "o": ["Wu fēng, yín fēng, dan luàn fēng", "Zhōngshù, zhìrényŏng, dan xiàotì", "Shījīng, Shūjīng, dan Yìjīng", "Dàxué, Zhōngyōng, dan Lúnyŭ"], "a": 0, "e": "Tiga kebiasaan yang diperingatkan ialah wū fēng (kebiasaan sihir), yín fēng (kebiasaan maksiat), dan luàn fēng (kebiasaan mengacau).", "p": "Bab I, hlm. 8"},
+  {"chapter": "Bab I · Menjadi Seorang Jūnzĭ", "q": "Secara harfiah, sebelum ditegaskan maknanya oleh Nabi Kŏngzĭ, kata <em>Jūnzĭ</em> berarti ....", "o": ["Putra Tuhan", "Putra raja", "Guru agama", "Pejabat kerajaan"], "a": 1, "e": "Buku menjelaskan Jūnzĭ secara harfiah berarti putra raja. Tiānzĭ berarti putra Tuhan.", "p": "Bab I, hlm. 9"},
+  {"chapter": "Bab I · Menjadi Seorang Jūnzĭ", "q": "Menurut penegasan Nabi Kŏngzĭ, sebutan Jūnzĭ seharusnya menunjukkan orang yang ....", "o": ["Memiliki gelar kebangsawanan", "Memiliki kekayaan yang tinggi", "Mencapai moral dan intelektual yang tinggi", "Memegang jabatan pemerintahan"], "a": 2, "e": "Nabi Kŏngzĭ menekankan tingkat moral dan intelektual yang tinggi, bukan sekadar gelar atau jabatan sosial.", "p": "Bab I, hlm. 9"},
+  {"chapter": "Bab I · Menjadi Seorang Jūnzĭ", "q": "Karakter Jūnzĭ <em>Zhōngshù</em> memiliki arti ....", "o": ["Satya dan tepasalira", "Bakti dan rendah hati", "Kesusilaan dan kebenaran", "Suci hati dan tahu malu"], "a": 0, "e": "Pada tabel 27 karakter Jūnzĭ, Zhōngshù dipasangkan dengan satya dan tepasalira.", "p": "Bab I, hlm. 10"},
+  {"chapter": "Bab I · Menjadi Seorang Jūnzĭ", "q": "Pasangan makna yang tepat untuk <em>Zhìrényŏng</em> adalah ....", "o": ["Setia dan dapat dipercaya", "Bijaksana, cinta kasih, serta keberanian", "Sederhana dan suka mengalah", "Tengah, tepat, dan lurus"], "a": 1, "e": "Zhìrényŏng berarti bijaksana, cinta kasih, serta keberanian.", "p": "Bab I, hlm. 10"},
+  {"chapter": "Bab I · Menjadi Seorang Jūnzĭ", "q": "Dalam sembilan pemikiran Jūnzĭ, pekerjaan yang dilakukan perlu dipikirkan apakah ....", "o": ["Sudah dilakukan dengan sungguh-sungguh", "Mendapat pujian dari banyak orang", "Memberi keuntungan sebesar-besarnya", "Dapat diselesaikan tanpa bantuan"], "a": 0, "e": "Shì sī jìng berarti pekerjaan dipikirkan apakah sudah dilakukan dengan sungguh-sungguh.", "p": "Bab I, hlm. 19–20; Evaluasi Bab I, hlm. 29"},
+  {"chapter": "Bab I · Menjadi Seorang Jūnzĭ", "q": "Dalam sembilan pemikiran Jūnzĭ, ketika mendengar sesuatu, hal yang perlu dipastikan adalah ....", "o": ["Apakah sudah benar-benar jelas", "Apakah akan segera tersebar", "Apakah menguntungkan diri sendiri", "Apakah sesuai dengan keinginan teman"], "a": 0, "e": "Tīng sī cōng berarti ketika mendengar sesuatu, dipikirkan apakah sudah benar-benar jelas.", "p": "Bab I, hlm. 19; Evaluasi Bab I, hlm. 27–28"},
+  {"chapter": "Bab I · Menjadi Seorang Jūnzĭ", "q": "Menurut Lúnyŭ XVI:8, tiga hal yang dimuliakan seorang Jūnzĭ adalah ....", "o": ["Firman Tiān, orang-orang besar, dan sabda para nabi", "Kitab suci, para leluhur, dan kekayaan", "Keluarga, jabatan, dan kehormatan", "Guru, sahabat, dan penguasa"], "a": 0, "e": "Ayat yang dikutip pada Evaluasi Bab I menyebut Firman Tiān, orang-orang besar, dan sabda para nabi.", "p": "Bab I, hlm. 29; Evaluasi Bab I, hlm. 28–29"},
+  {"chapter": "Bab I · Menjadi Seorang Jūnzĭ", "q": "Manakah contoh yang disebut dalam Evaluasi Bab I sebagai bentuk berbakti kepada alam?", "o": ["Membantu orang tua", "Membuang sampah pada tempatnya", "Menolong teman yang kesusahan", "Makan sampai kekenyangan"], "a": 1, "e": "Evaluasi Bab I menggunakan tindakan membuang sampah pada tempatnya sebagai contoh berbakti kepada alam.", "p": "Evaluasi Bab I, hlm. 28"},
+  {"chapter": "Bab II · Sejarah dan Perkembangan Kitab Suci", "q": "Dua pendekatan utama untuk memahami Kitab Suci secara utuh menurut uraian Bab II adalah ....", "o": ["Pendekatan politik dan budaya", "Pendekatan historis dan iman", "Pendekatan ekonomi dan sosial", "Pendekatan tradisi dan bahasa"], "a": 1, "e": "Buku menyebut pendekatan historis dan pendekatan iman sebagai dua pendekatan untuk memahami Kitab Suci secara utuh.", "p": "Bab II, hlm. 37"},
+  {"chapter": "Bab II · Sejarah dan Perkembangan Kitab Suci", "q": "Pendekatan historis dalam mempelajari Kitab Suci membahas ....", "o": ["Latar belakang turunnya wahyu dan penulisan kitab", "Tata cara berpakaian umat", "Perbandingan jumlah penganut agama", "Kegiatan ekonomi masyarakat"], "a": 0, "e": "Pendekatan historis mempelajari sejarah latar belakang turunnya wahyu Tuhan dan penulisan kitab suci.", "p": "Bab II, hlm. 37"},
+  {"chapter": "Bab II · Sejarah dan Perkembangan Kitab Suci", "q": "Pendekatan iman menekankan pendalaman makna spiritual ajaran agar manusia dapat mengenal ....", "o": ["Sejarah dinasti", "Firman Tiān", "Bahasa kuno", "Sistem pemerintahan"], "a": 1, "e": "Pendekatan iman mendalami makna spiritual ajaran agama agar manusia dapat mengenal Firman Tiān.", "p": "Bab II, hlm. 37–40"},
+  {"chapter": "Bab II · Sejarah dan Perkembangan Kitab Suci", "q": "Pada mulanya, kitab-kitab suci yang dihimpun satu per satu dikenal dengan istilah ....", "o": ["Rújiào Jīngshū", "Sìshū", "Wŭjīng", "Shísānjīng"], "a": 0, "e": "Istilah awal himpunan kitab suci yang disebut dalam buku adalah Rújiào Jīngshū.", "p": "Bab II, hlm. 38"},
+  {"chapter": "Bab II · Sejarah dan Perkembangan Kitab Suci", "q": "Urutan empat fase perkembangan Kitab Suci Agama Khonghucu yang benar adalah ....", "o": ["Wŭjīng – Liùjīng – Sìshū – Shísānjīng", "Liùjīng – Wŭjīng – Shísānjīng – Sìshū-Wŭjīng", "Sìshū – Wŭjīng – Liùjīng – Shísānjīng", "Shísānjīng – Sìshū – Wŭjīng – Liùjīng"], "a": 1, "e": "Empat fase dalam buku: Liùjīng, Wŭjīng, Shísānjīng, lalu Sìshū-Wŭjīng.", "p": "Bab II, hlm. 47"},
+  {"chapter": "Bab II · Sejarah dan Perkembangan Kitab Suci", "q": "Berapa jumlah kitab dalam kelompok <em>Liùjīng</em>?", "o": ["Empat kitab", "Lima kitab", "Enam kitab", "Tiga belas kitab"], "a": 2, "e": "Liùjīng berarti Enam Kitab Suci.", "p": "Bab II, hlm. 47"},
+  {"chapter": "Bab II · Sejarah dan Perkembangan Kitab Suci", "q": "Manakah kitab yang termasuk dalam Liùjīng, tetapi kemudian sebagian ayatnya disatukan ke dalam Lĭjì?", "o": ["Yuèjīng (Kitab Musik)", "Mèngzĭ", "Xiàojīng", "Ěr Yǎ"], "a": 0, "e": "Kitab Musik Yuèjīng mengalami kerusakan sebagian; ayat yang terselamatkan disatukan sebagai bab Yuèjì dalam Lĭjì.", "p": "Bab II, hlm. 47 dan 49"},
+  {"chapter": "Bab II · Sejarah dan Perkembangan Kitab Suci", "q": "Pada tahun berapa Kaisar Qín memerintahkan pembakaran kitab suci dan penghukuman terhadap pihak yang menyimpannya?", "o": ["551 SM", "213 SM", "206 SM", "618 M"], "a": 1, "e": "Buku mencatat maklumat pembakaran kitab suci atas perintah Kaisar Qín pada tahun 213 SM.", "p": "Bab II, hlm. 38"},
+  {"chapter": "Bab II · Sejarah dan Perkembangan Kitab Suci", "q": "Setelah Dinasti Qín runtuh, kitab-kitab yang terselamatkan antara lain disimpan dalam ....", "o": ["Peti besi dan gua batu", "Rangkaian bambu dan tembok rumah", "Menara dan kapal laut", "Perpustakaan kerajaan saja"], "a": 1, "e": "Buku menyebut kitab-kitab tersimpan dalam rangkaian bambu, tembok rumah, atau tempat lainnya.", "p": "Bab II, hlm. 38 dan 48"},
+  {"chapter": "Bab II · Sejarah dan Perkembangan Kitab Suci", "q": "Kelompok <em>Wŭjīng</em> terdiri atas ....", "o": ["Dàxué, Zhōngyōng, Lúnyŭ, dan Mèngzĭ", "Shījīng, Shūjīng, Yìjīng, Lĭjì, dan Chūnqiūjīng", "Zhōulĭ, Yílĭ, Xiàojīng, Ěr Yǎ, dan Mèngzĭ", "Liùjīng, Sìshū, dan Shísānjīng"], "a": 1, "e": "Lima kitab Wŭjīng adalah Shījīng, Shūjīng, Yìjīng, Lĭjì/Lĭjīng, dan Chūnqiūjīng.", "p": "Bab II, hlm. 39 dan 49"},
+  {"chapter": "Bab II · Sejarah dan Perkembangan Kitab Suci", "q": "Kitab <em>Shūjīng</em> dibagi menjadi empat bagian, yaitu ....", "o": ["Dàxué, Zhōngyōng, Lúnyŭ, Mèngzĭ", "Yu Shu, Xia Shu, Shang Shu, Zhou Shu", "Zhōulĭ, Yílĭ, Lĭjì, Yuèjì", "Shījīng, Yìjīng, Lĭjīng, Mèngzĭ"], "a": 1, "e": "Empat bagian Shūjīng adalah Yu Shu, Xia Shu, Shang Shu, dan Zhou Shu.", "p": "Bab II, hlm. 46"},
+  {"chapter": "Bab II · Sejarah dan Perkembangan Kitab Suci", "q": "Kitab <em>Sìshū</em> atau Kitab Yang Empat terdiri atas ....", "o": ["Dàxué, Zhōngyōng, Lúnyŭ, dan Mèngzĭ", "Shījīng, Shūjīng, Yìjīng, dan Lĭjīng", "Yu Shu, Xia Shu, Shang Shu, dan Zhou Shu", "Zhōulĭ, Yílĭ, Lĭjì, dan Yuèjì"], "a": 0, "e": "Empat kitab pokok Sìshū adalah Dàxué, Zhōngyōng, Lúnyŭ, dan Mèngzĭ.", "p": "Bab II, hlm. 39"},
+  {"chapter": "Bab II · Sejarah dan Perkembangan Kitab Suci", "q": "Siapakah penulis Kitab <em>Dàxué</em> menurut buku?", "o": ["Zēngzĭ", "Zĭ Sī", "Mèngzĭ", "Nabi Kŏngzĭ"], "a": 0, "e": "Dàxué ditulis oleh Zēngzĭ.", "p": "Bab II, hlm. 39"},
+  {"chapter": "Bab II · Sejarah dan Perkembangan Kitab Suci", "q": "Kitab <em>Zhōngyōng</em> ditulis oleh ....", "o": ["Zēngzĭ", "Zĭ Sī atau Kŏng Jí", "Mèngzĭ", "Dong Zhong Shu"], "a": 1, "e": "Zhōngyōng ditulis oleh Zĭ Sī, yang juga disebut Kŏng Jí.", "p": "Bab II, hlm. 39 dan 42"},
+  {"chapter": "Bab II · Sejarah dan Perkembangan Kitab Suci", "q": "Menurut buku, Nabi Kŏngzĭ memiliki berapa murid, dengan 72 orang di antaranya murid utama?", "o": ["300 murid", "1.000 murid", "3.000 murid", "10.000 murid"], "a": 2, "e": "Buku menyebutkan Nabi Kŏngzĭ memiliki 3.000 murid dan 72 di antaranya merupakan murid utama.", "p": "Bab II, hlm. 39"},
+  {"chapter": "Bab II · Sejarah dan Perkembangan Kitab Suci", "q": "Kitab <em>Shísānjīng</em> mulai dikenal sebagai penjabaran kitab suci pada masa Dinasti ....", "o": ["Qín", "Hàn", "Táng", "Sòng"], "a": 2, "e": "Penjabaran kitab-kitab yang dikenal sebagai Shísānjīng dimulai pada era Dinasti Táng.", "p": "Bab II, hlm. 50"},
+  {"chapter": "Bab II · Sejarah dan Perkembangan Kitab Suci", "q": "Siapakah tokoh yang menstandarisasi kembali kitab suci menjadi kelompok Sìshū-Wŭjīng pada masa Dinasti Sòng?", "o": ["Yī Yǐn", "Zhū Xī", "Táng Yáo", "Fú Shèng"], "a": 1, "e": "Zhū Xī menstandarisasi kembali kitab suci pada masa Dinasti Sòng menjadi sembilan kitab dalam dua kelompok Sìshū dan Wŭjīng.", "p": "Bab II, hlm. 38 dan 51–52"},
+  {"chapter": "Bab III · Situs Sejarah Agama Khonghucu dan Perkembangannya", "q": "Agama Khonghucu dikenal juga dengan istilah <em>Rújiào</em>, yang dalam buku dijelaskan sebagai ....", "o": ["Ajaran bagi orang yang lembut hati, terpelajar, dan terbimbing dalam pengetahuan suci", "Ajaran khusus bagi keluarga kerajaan", "Ajaran yang hanya berlaku bagi bangsa Tiongkok", "Ajaran tentang perdagangan dan pelayaran"], "a": 0, "e": "Buku mendefinisikan Rújiào sebagai ajaran bagi orang-orang yang lembut hati, terpelajar, dan terbimbing dalam pengetahuan suci.", "p": "Bab III, hlm. 65"},
+  {"chapter": "Bab III · Situs Sejarah Agama Khonghucu dan Perkembangannya", "q": "Siapakah dua tokoh yang dikenal sebagai Bapak Rújiào?", "o": ["Fúxī dan Yī Yǐn", "Táng Yáo dan Yú Shún", "Chéng Tāng dan Tài Jiǎ", "Nabi Kŏngzĭ dan Mèngzĭ"], "a": 1, "e": "Táng Yáo dan Yú Shún meletakkan dasar ajaran Rújiào dan dikenal sebagai Bapak Rújiào.", "p": "Bab III, hlm. 65"},
+  {"chapter": "Bab III · Situs Sejarah Agama Khonghucu dan Perkembangannya", "q": "Pasangan arti radikal huruf dalam istilah <em>Rújiào</em> yang tepat adalah ....", "o": ["Rén = manusia, Xū = perlu; Xiào = memuliakan hubungan, Wén = ajaran", "Rén = ajaran, Xū = manusia; Xiào = perlu, Wén = hubungan", "Rén = perlu, Xū = manusia; Xiào = ajaran, Wén = hubungan", "Rén = hubungan, Xū = ajaran; Xiào = manusia, Wén = perlu"], "a": 0, "e": "Huruf Rú tersusun dari rén (manusia) dan xū (perlu), sedangkan Jiào tersusun dari xiào (memuliakan hubungan) dan wén (ajaran).", "p": "Bab III, hlm. 65–66"},
+  {"chapter": "Bab III · Situs Sejarah Agama Khonghucu dan Perkembangannya", "q": "Istilah <em>Huáqiáo peranakan</em> dalam buku merujuk pada ....", "o": ["Orang Tionghoa yang baru datang untuk berdagang", "Huáqiáo yang lahir di Indonesia", "Penduduk Nusantara yang pindah ke Tiongkok", "Pejabat kerajaan dari Dinasti Hàn"], "a": 1, "e": "Buku menjelaskan Huáqiáo peranakan sebagai Huáqiáo yang lahir di Indonesia.", "p": "Bab III, hlm. 69"},
+  {"chapter": "Bab III · Situs Sejarah Agama Khonghucu dan Perkembangannya", "q": "Pada tahun 1729, rumah pendidikan Rújiào yang bernama Ming Cheng Shu Yuan berdiri di ....", "o": ["Surabaya", "Manado", "Jakarta", "Cirebon"], "a": 2, "e": "Ming Cheng Shu Yuan didirikan di Jakarta pada tahun 1729.", "p": "Bab III, hlm. 69"},
+  {"chapter": "Bab III · Situs Sejarah Agama Khonghucu dan Perkembangannya", "q": "Kong Jiao Zong Hui yang berdiri pada tahun 1923 merupakan cikal bakal lembaga yang sekarang dikenal sebagai ....", "o": ["MAKIN", "MATAKIN", "Kementerian Agama", "Shuyuan"], "a": 1, "e": "Kong Jiao Zong Hui disebut sebagai cikal bakal MATAKIN (Majelis Tinggi Agama Khonghucu Indonesia).", "p": "Bab III, hlm. 69–70"},
+  {"chapter": "Bab III · Situs Sejarah Agama Khonghucu dan Perkembangannya", "q": "Kelenteng Tiān Ho Kiong yang didirikan pada tahun 1688 berada di kota ....", "o": ["Makassar", "Manado", "Surabaya", "Jakarta"], "a": 0, "e": "Buku mencatat Kelenteng Tiān Ho Kiong didirikan pada tahun 1688 di Makassar.", "p": "Bab III, hlm. 70–71"},
+  {"chapter": "Bab III · Situs Sejarah Agama Khonghucu dan Perkembangannya", "q": "Nama awal tempat ibadah yang kemudian dikenal sebagai Boen Bio di Surabaya adalah ....", "o": ["Hong Tiek Hian", "Boen Tjhiang Soe", "Ban Hing Kiong", "Tiān Ho Kiong"], "a": 1, "e": "Boen Bio pada awalnya dikenal sebagai Boen Tjhiang Soe, didirikan pada tahun 1883 dan kemudian dipugar serta berganti nama.", "p": "Bab III, hlm. 70 dan 89–90"},
+  {"chapter": "Bab III · Situs Sejarah Agama Khonghucu dan Perkembangannya", "q": "Pada usia berapakah Nabi Kŏngzĭ menyatakan bahwa semangat belajarnya telah teguh?", "o": ["7 tahun", "12 tahun", "15 tahun", "20 tahun"], "a": 2, "e": "Buku mengutip Lúnyŭ II:4: pada usia 15 tahun, semangat belajar Nabi Kŏngzĭ telah teguh.", "p": "Bab III, hlm. 76–77"},
+  {"chapter": "Bab III · Situs Sejarah Agama Khonghucu dan Perkembangannya", "q": "Pada usia 20 tahun, jabatan pertama yang disebutkan dalam riwayat kerja Nabi Kŏngzĭ adalah ....", "o": ["Kepala Dinas Pertanian", "Kepala Dinas Peternakan", "Gubernur Zhong Dou", "Menteri Kehakiman"], "a": 0, "e": "Pada usia 20 tahun, Nabi Kŏngzĭ menjadi Kepala Dinas Pertanian pada keluarga bangsawan Ji Sun.", "p": "Bab III, hlm. 77–78"},
+  {"chapter": "Bab III · Situs Sejarah Agama Khonghucu dan Perkembangannya", "q": "Setelah berhasil membina Dinas Pertanian, jabatan berikutnya yang dipercayakan kepada Nabi Kŏngzĭ adalah ....", "o": ["Menteri Pekerjaan Umum", "Kepala Dinas Peternakan", "Gubernur Negeri Qi", "Kepala sekolah"], "a": 1, "e": "Keberhasilan di bidang pertanian membuat beliau dipercaya membenahi Dinas Peternakan keluarga Ji Sun.", "p": "Bab III, hlm. 78"},
+  {"chapter": "Bab III · Situs Sejarah Agama Khonghucu dan Perkembangannya", "q": "Pada tahun 500 SM, Nabi Kŏngzĭ menerima jabatan sebagai gubernur daerah ....", "o": ["Qǔ Fù", "Zhong Dou", "Nanjing", "Shanghai"], "a": 1, "e": "Nabi Kŏngzĭ diminta Raja Muda Ding dari negeri Lu menjadi gubernur daerah Zhong Dou pada tahun 500 SM.", "p": "Bab III, hlm. 78–79"},
+  {"chapter": "Bab III · Situs Sejarah Agama Khonghucu dan Perkembangannya", "q": "Setelah menjadi gubernur Zhong Dou, dua jabatan yang kemudian diberikan kepada Nabi Kŏngzĭ adalah ....", "o": ["Menteri Perdagangan dan Menteri Pendidikan", "Menteri Pekerjaan Umum dan Menteri Kehakiman", "Menteri Pertanian dan Menteri Peternakan", "Perdana Menteri dan Panglima Perang"], "a": 1, "e": "Setelah keberhasilannya dalam pertemuan antara negeri Lu dan Qi, Nabi Kŏngzĭ menjadi Menteri Pekerjaan Umum dan setahun kemudian Menteri Kehakiman.", "p": "Bab III, hlm. 79–80"},
+  {"chapter": "Bab III · Situs Sejarah Agama Khonghucu dan Perkembangannya", "q": "Altar suci <em>Tiāntán</em> memiliki atap tiga susun yang melambangkan ....", "o": ["Masa lalu, masa kini, dan masa depan", "Tiān, Rén, dan Dì", "Bakti, cinta kasih, dan kesusilaan", "Tiga kitab utama Sìshū"], "a": 1, "e": "Atap teratas melambangkan Tiān, bagian tengah Rén, dan bagian bawah Dì.", "p": "Bab III, hlm. 81"},
+  {"chapter": "Bab III · Situs Sejarah Agama Khonghucu dan Perkembangannya", "q": "Tempat ibadah <em>Wén Miào</em> memiliki ciri khusus berupa ....", "o": ["Patung banyak dewa di ruang utama", "Tidak terdapat patung, tetapi terdapat tulisan aksara/prasasti Nabi Kŏngzĭ dan tokoh terkait", "Hanya digunakan sebagai rumah abu leluhur", "Berfungsi sebagai sekolah untuk 3.000 murid"], "a": 1, "e": "Wén Miào tidak memiliki patung; di dalamnya terdapat tulisan aksara atau prasasti Nabi Kŏngzĭ, murid, dan tokoh konfusiani.", "p": "Bab III, hlm. 82"},
+  {"chapter": "Bab III · Situs Sejarah Agama Khonghucu dan Perkembangannya", "q": "Lĭtáng di Indonesia harus memiliki lambang Mùduó dengan tulisan Zhongshu. Zhongshu berarti ....", "o": ["Bijaksana dan berani", "Satya dan tepasalira", "Kesusilaan dan kebenaran", "Bakti dan rendah hati"], "a": 1, "e": "Buku menyebut Mùduó sebagai lambang genta dengan tulisan Zhongshu, yang berarti satya dan tepasalira.", "p": "Bab III, hlm. 82"},
+  {"chapter": "Bab III · Situs Sejarah Agama Khonghucu dan Perkembangannya", "q": "Konsep budaya damai yang hendak dikembangkan oleh pendidikan agama Khonghucu adalah ....", "o": ["Persaingan antarkelompok", "Toleransi inklusif", "Keseragaman budaya", "Pembatasan hubungan lintas agama"], "a": 1, "e": "Buku menyebut budaya damai dikembangkan melalui pemahaman dan pemikiran toleransi inklusif untuk merespons konflik suku, agama, ras, dan antargolongan.", "p": "Bab III, hlm. 91"}
+];
+
+let index = 0;
+let answers = Array(questions.length).fill(null);
+
+const $ = (id) => document.getElementById(id);
+
+function show(id) {
+  $(id).classList.remove("hidden");
+}
+
+function hide(id) {
+  $(id).classList.add("hidden");
+}
+
+// Kuis langsung dimulai dari soal pertama, tanpa halaman pembuka.
+function start() {
+  index = 0;
+  answers = Array(questions.length).fill(null);
+  hide("result");
+  show("quizLayout");
+  buildNumberGrid();
+  render();
+}
+
+function buildNumberGrid() {
+  const grid = $("numberGrid");
+  grid.innerHTML = "";
+
+  questions.forEach((question, i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "number-btn";
+    button.textContent = i + 1;
+    button.setAttribute("aria-label", `Buka soal nomor ${i + 1}`);
+    button.addEventListener("click", () => goTo(i));
+    grid.appendChild(button);
+  });
+}
+
+function updateNavigation() {
+  const buttons = [...$("numberGrid").children];
+  let answered = 0;
+
+  buttons.forEach((button, i) => {
+    button.className = "number-btn";
+
+    if (answers[i] !== null) {
+      answered++;
+      button.classList.add(
+        answers[i] === questions[i].a ? "answered-correct" : "answered-wrong"
+      );
+    }
+
+    if (i === index) button.classList.add("current");
+    button.setAttribute("aria-current", i === index ? "step" : "false");
+  });
+
+  $("navCount").textContent = `${answered} dari ${questions.length} soal terjawab`;
+  $("scorehint").textContent = `Terjawab: ${answered} dari ${questions.length}`;
+}
+
+function render() {
+  const question = questions[index];
+  const chosen = answers[index];
+  const isAnswered = chosen !== null;
+  const isCorrect = isAnswered && chosen === question.a;
+
+  $("counter").textContent = `Soal ${index + 1} dari ${questions.length}`;
+  $("chapter").textContent = question.chapter;
+  $("bar").style.width = `${(answers.filter((answer) => answer !== null).length / questions.length) * 100}%`;
+  $("qnum").textContent = `PERTANYAAN ${String(index + 1).padStart(2, "0")}`;
+  $("question").innerHTML = question.q;
+  $("feedback").className = "feedback";
+  $("feedback").innerHTML = "";
+  $("options").innerHTML = "";
+
+  $("prev").disabled = index === 0;
+  $("next").textContent = index === questions.length - 1
+    ? "Akhiri & Lihat Hasil"
+    : "Berikutnya →";
+
+  question.o.forEach((choice, i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "option";
+    button.innerHTML = `<span class="letter">${"ABCD"[i]}</span><span>${choice}</span>`;
+
+    if (isAnswered) {
+      button.disabled = true;
+      if (i === question.a) button.classList.add("correct");
+      if (i === chosen && !isCorrect) button.classList.add("wrong");
+    } else {
+      button.addEventListener("click", () => choose(i));
+    }
+
+    $("options").appendChild(button);
+  });
+
+  if (isAnswered) {
+    const feedback = $("feedback");
+    feedback.className = `feedback show ${isCorrect ? "good" : "bad"}`;
+    feedback.innerHTML = `
+      <strong>${isCorrect
+        ? "✓ Benar! Jawabanmu benar."
+        : `✕ Belum tepat. Jawaban yang benar: ${"ABCD"[question.a]}. ${question.o[question.a]}`}
+      </strong>
+      <p>${question.e}</p>
+      <p class="source">Rujukan: ${question.p}</p>
+    `;
+  }
+
+  updateNavigation();
+}
+
+function choose(chosen) {
+  if (answers[index] !== null) return;
+  answers[index] = chosen;
+  render();
+}
+
+function goTo(target) {
+  if (target < 0 || target >= questions.length) return;
+  index = target;
+  render();
+  $("quiz").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function next() {
+  if (index < questions.length - 1) {
+    goTo(index + 1);
+  } else {
+    finish();
+  }
+}
+
+function previous() {
+  if (index > 0) goTo(index - 1);
+}
+
+function finish() {
+  hide("quizLayout");
+  show("result");
+
+  let correctCount = 0;
+  let wrongCount = 0;
+  let skippedCount = 0;
+
+  answers.forEach((answer, i) => {
+    if (answer === null) skippedCount++;
+    else if (answer === questions[i].a) correctCount++;
+    else wrongCount++;
+  });
+
+  const percentage = Math.round((correctCount / questions.length) * 100);
+  $("scorebig").textContent = correctCount;
+  $("rightnum").textContent = correctCount;
+  $("wrongnum").textContent = wrongCount + skippedCount;
+  $("percent").textContent = percentage + "%";
+
+  $("resultline").textContent = skippedCount
+    ? `Kamu menjawab ${correctCount} benar, ${wrongCount} salah, dan ${skippedCount} belum dijawab.`
+    : percentage >= 85
+      ? "Bagus! Hafalanmu sudah kuat."
+      : percentage >= 65
+        ? "Hasilnya cukup baik. Pelajari lagi bagian yang masih keliru."
+        : "Terus latihan. Gunakan pembahasan dan rujukan halaman untuk mengulang materi.";
+
+  const review = $("review");
+  review.innerHTML = `
+    <h3>Rekap jawaban</h3>
+    <p>Periksa kembali jawaban yang belum tepat beserta rujukan halamannya.</p>
+  `;
+
+  questions.forEach((question, i) => {
+    const isCorrect = answers[i] === question.a;
+    const notAnswered = answers[i] === null;
+    const item = document.createElement("div");
+    item.className = `reviewitem ${isCorrect ? "good" : "bad"}`;
+
+    const status = isCorrect ? "Benar" : notAnswered ? "Belum dijawab" : "Salah";
+    item.innerHTML = `
+      <div class="rstatus" style="color:${isCorrect ? "var(--good)" : "var(--red)"}">
+        ${status} · Soal ${i + 1} · ${question.chapter}
+      </div>
+      <p>${question.q}</p>
+      <small>
+        ${notAnswered ? "Kamu belum memilih jawaban.<br>" : ""}
+        Jawaban benar: ${"ABCD"[question.a]}. ${question.o[question.a]}<br>
+        ${question.e}<br>
+        Rujukan: ${question.p}
+      </small>
+    `;
+    review.appendChild(item);
+  });
+}
+
+$("prev").addEventListener("click", previous);
+$("next").addEventListener("click", next);
+$("restart").addEventListener("click", () => {
+  start();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// Eksekusi otomatis: langsung tampilkan soal nomor 1 saat website dibuka.
+start();
+</script>
+</body>
+</html>
